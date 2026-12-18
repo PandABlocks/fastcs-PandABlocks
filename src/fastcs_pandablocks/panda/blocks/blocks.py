@@ -503,7 +503,7 @@ class Blocks:
 
         scale_panda_name = panda_name + PandaName(sub_field="SCALE")
         scale = AttrRW(
-            Float(),
+            Float(prec=10),
             group=WidgetGroup.CAPTURE.value,
             io_ref=DefaultFieldIORef(
                 scale_panda_name, self._raw_panda.put_value_to_panda
@@ -514,7 +514,7 @@ class Blocks:
 
         offset_panda_name = panda_name + PandaName(sub_field="OFFSET")
         offset = AttrRW(
-            Float(),
+            Float(prec=10),
             group=WidgetGroup.CAPTURE.value,
             io_ref=DefaultFieldIORef(
                 offset_panda_name, self._raw_panda.put_value_to_panda
@@ -525,7 +525,7 @@ class Blocks:
 
         scaled_panda_name = panda_name + PandaName(sub_field="SCALED")
         scaled = AttrR(
-            Float(),
+            Float(prec=10),
             group=WidgetGroup.CAPTURE.value,
             description="Value with scaling applied.",
             initial_value=scale.get() * pos_out.get() + offset.get(),
